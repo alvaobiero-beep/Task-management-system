@@ -19,16 +19,16 @@ def main():
             due_date = input("Enter due date (YYYY-MM-DD): ")
             add_task(title, description, due_date)
         elif choice == "2":
-            view_pending_tasks()
-            index = input("Enter task index to mark as complete: ")
-            if index.isdigit():
-                mark_task_as_complete(int(index))
-            else:
+            try:
+                index = int(input("Enter task index to mark as complete: "))
+                mark_task_as_complete(index)
+            except ValueError:
                 print("Invalid task index.")
         elif choice == "3":
             view_pending_tasks()
         elif choice == "4":
-            print(f"Progress: {calculate_progress():.0f}%")
+            progress = calculate_progress()
+            print(f"Progress: {progress}%")
         elif choice == "5":
             print("Exiting the program...")
             break
